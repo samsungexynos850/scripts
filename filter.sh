@@ -1,23 +1,29 @@
 #!/bin/bash
 
 INPUT="commits.txt"
-OUTPUT="filtered_commits.txt"
+OUTPUT="filtered.txt"
 
-mapfile -t FS_SUBJECTS < <(git log --pretty=format:"%s" -- fs/)
+# Load all subjects from kernel/bpf into one big string
+TARGET_LOG=$(git log --pretty=format:"%s" -- kernel/bpf)
 
-ALL_SUBJECTS=$(printf "%s\n" "${FS_SUBJECTS[@]}")
-
+# Empty output
 > "$OUTPUT"
 
-while read -r commit; do
-    # skip empty lines
-    [ -z "$commit" ] && continue
+while IFS= read -r hash; do
+    [ -z "$hash" ] && continue
 
-    # get the subject line of this commit
-    subject=$(git log -n 1 --pretty=format:"%s" "$commit")
+    # Get subject for the commit
+    subject=$(git log -1 --pretty=format:"%s" "$hash")
 
-    # check if that subject exists in fs/ history
-    if ! grep -Fxq "$subject" <<< "$ALL_SUBJECTS"; then
-        echo "$commit" >> "$OUTPUT"
+    # Substring match: Does TARGET_LOG contain subject?
+    if [[ "$TARGET_LOG" == *"$subject"* ]]; then
+        # subject exists inside target → filter out
+        echo "Filtered: $hash  ($subject)" >&2
+    else
+        # subject NOT found → keep it
+        echo "$hash" >> "$OUTPUT"
     fi
+
 done < "$INPUT"
+
+echo "Done. Filtered list written to $OUTPUT"
