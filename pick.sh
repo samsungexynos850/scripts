@@ -2,7 +2,7 @@
 
 set -e
 
-PICKS="fs"
+PICKS="bpf"
 [ ! -z "$1" ] && PICKS="$1"
 
 # Define the 'ca' function locally for use in the script
@@ -14,7 +14,7 @@ ca() {
   git commit --amend -m "$msg"
 }
 
-cd upstream_exynos850/
+cd sm8250/
 
 while read -r commit; do
   commit=$(echo $commit | cut -f1 -d ' ')

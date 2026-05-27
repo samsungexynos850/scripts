@@ -1,8 +1,34 @@
 git log --no-merges --reverse --pretty=format:"%H" \
-  android13-5.10..android13-5.10 -- \
+  v5.10..v5.11 -- \
   kernel/bpf \
-  include/linux/bpf.h \
   net/bpf \
   net/core/filter.c \
+  net/ipv4/route.c \
+  net/ipv6/route.c \
+  net/core/bpf_sk_storage.c \
+  net/core/lwt_bpf.c \
+  net/ipv4/bpf_tcp_ca.c \
+  net/ipv4/bpfilter \
+  net/ipv4/udp_bpf.c \
+  include/linux/bpf.h \
   include/uapi/linux/bpf.h \
+  include/linux/bpf_local_storage.h \
+  include/linux/bpf_verifier.h \
+  include/linux/bpf_lirc.h \
+  include/linux/bpf_trace.h \
+  include/linux/bpfilter.h \
+  include/linux/bpf_lsm.h \
+  include/linux/bpf-netns.h \
+  include/linux/bpf-cgroup.h \
+  include/linux/bpf_types.h \
+  include/net/bpf_sk_storage.h \
+  include/net/netns/bpf.h \
+  include/uapi/linux/bpfilter.h \
+  include/uapi/linux/bpf_common.h \
+  include/uapi/linux/bpf_perf_event.h \
+  kernel/trace/bpf_trace.c \
+  kernel/trace/bpf_trace.h \
+  security/bpf \
+  include/trace/bpf_probe.h \
+  include/trace/events/bpf_test_run.h \
   > ~/bpf_commits.txt
